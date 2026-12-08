@@ -36,6 +36,7 @@ An RMM server exercises privileged system-level control over every enrolled clie
 NetLock RMM compiles and caches cross-platform agent installer binaries in memory and relies on low-latency WebSocket relays for interactive remote desktop and terminal sessions. Isolating the stack on its own Ubuntu 22.04 LTS virtual machine on Proxmox VE eliminates resource contention with unrelated workloads and enables atomic, host-level `vzdump` snapshot backups prior to upgrades or schema changes.
 
 ![proxvm](proxvm.png)
+
 *Proxmox Ubuntu 22.04 Guest*
 
 ### Outbound-Only Cloudflare Tunnel vs. Traditional Port Forwarding
@@ -45,6 +46,7 @@ Exposing ports 80 and 443 directly on a WAN firewall reveals the origin public I
 Human administrators and autonomous endpoint binaries require fundamentally different edge authentication mechanisms. Placing interactive Zero Trust authentication (One-time PIN) in front of `nl-webconsole.example.company.com` stops unauthorized human visitors before requests ever reach Traefik. Conversely, `nl-backend.example.company.com` and `nl-relay.example.company.com` cannot be placed behind login screens or browser JavaScript challenges without breaking automated agent check-ins; those endpoints are instead protected by country-level WAF Block rules that allow legitimate US-based binary traffic to pass uninterrupted.
 
 ![cloudflare-tunnel](cloudflare-tunnel.png)
+
 *Cloudflare Tunnel (cloudflared service)*
 
 <br>
